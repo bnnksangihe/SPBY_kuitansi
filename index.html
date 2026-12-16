@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e-SPJ BNNK Kepulauan Sangihe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECF0EB;--card:#FBFCFA;--ink:#18292A;--mute:#5B6E69;--line:#D3DCD5;--acc:#0B6E5A;--acc2:#E3F1EC;--warn:#9A5B06;--warn2:#FFF1DA;--bad:#B3261E}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Public Sans',system-ui,sans-serif}
+header{background:var(--ink);color:#fff;padding:14px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.2px}header small{display:block;font-weight:400;opacity:.7;font-size:12px}
+nav{display:flex;gap:4px;margin-left:auto}nav button{background:none;border:0;color:#cfe0da;padding:8px 14px;border-radius:999px;font:inherit;cursor:pointer}
+nav button.on{background:#fff;color:var(--ink);font-weight:600}nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #6FD1B8;outline-offset:2px}
+#dot{width:9px;height:9px;border-radius:50%;background:#e0a030;display:inline-block;margin-right:6px}#dot.ok{background:#4ADE9A}
+main{max-width:1180px;margin:0 auto;padding:18px}
+.mak{background:var(--ink);border-radius:14px;padding:14px 16px;margin-bottom:16px;color:#fff}
+.mak p{margin:0 0 8px;font-size:12px;color:#a9c3bb}.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg span{font:700 15px 'JetBrains Mono',monospace;background:#26403f;border-radius:6px;padding:5px 9px;min-width:44px;text-align:center;color:#6f8c85}
+.seg span.f{background:#6FD1B8;color:#07251f}.seg i{font-style:normal;font-size:10px;display:block;font-weight:500;opacity:.75;font-family:'Public Sans'}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:16px}@media(max-width:860px){.grid{grid-template-columns:1fr}nav{margin-left:0;width:100%}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h2{font-size:16px;margin:0 0 12px}label{display:block;font-size:12.5px;font-weight:600;color:var(--mute);margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:9px 11px;border:1px solid #b9c7be;border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:92px;resize:vertical}select:disabled{background:#f0f3ef;color:#94a39d}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--acc);color:#fff}.btn.sec{background:var(--acc2);color:var(--acc)}.btn.bad{background:#fbe6e4;color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info{background:var(--acc2);border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:12px}.info.w{background:var(--warn2);color:var(--warn)}
+#res button{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;margin-top:5px;padding:7px 10px;font:inherit;font-size:13px;cursor:pointer}#res b{color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;font-size:12px;color:var(--mute);padding:8px;border-bottom:2px solid var(--line)}td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}code{font:600 12px 'JetBrains Mono',monospace;color:var(--acc)}.empty{padding:30px;text-align:center;color:var(--mute)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:9}#toast.on{opacity:1}
+.tab{display:none}.tab.on{display:block}#pa{display:none}
+.pg{width:190mm;margin:0 auto;font:12.5px/1.45 Arial,Helvetica,sans-serif;color:#000;page-break-after:always;padding:4mm 0}
+.pg h3{text-align:center;margin:2px 0}.pg .c{text-align:center}.pg .kv td{border:0;padding:3px 4px;vertical-align:top}.pg .kv td:first-child{width:130px}.pg .kv td:nth-child(2){width:14px}
+.pg .amt{font-weight:700;font-size:15px;margin:10px 0 0}.pg .tb{font-style:italic;margin:2px 0 12px}
+.sg{width:100%;margin-top:18px;text-align:center}.sg td{border:0;vertical-align:top;width:33%}.sp{height:62px}
+.hd{float:right;width:300px}.hd td{border:0;padding:1px 3px}.ttl{clear:both;text-align:center;font-weight:700;font-size:16px;text-decoration:underline;margin:70px 0 16px}
+@media print{@page{size:A4;margin:12mm}body{background:#fff}body>*:not(#pa){display:none!important}#pa{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <h1>e-SPJ BNNK Kepulauan Sangihe<small>SPBY dan Kuitansi dari RKA TA 2026</small></h1>
+  <span style="font-size:12.5px"><i id="dot"></i><span id="stat">Mode lokal</span></span>
+  <nav><button data-t="buat" class="on">Buat SPJ</button><button data-t="riwayat">Riwayat</button><button data-t="atur">Pengaturan</button></nav>
+</header>
+<main>
+<section id="t-buat" class="tab on">
+  <div class="mak"><p>Kode anggaran terbentuk otomatis dari pilihan Anda, tidak perlu diketik</p><div class="seg" id="seg"></div></div>
+  <div class="grid">
+    <div class="card">
+      <h2>1. Pilih dari RKA</h2>
+      <label for="q">Cari cepat (mis. konsumsi, spanduk, narasumber, listrik)</label>
+      <input id="q" placeholder="Ketik kata kunci belanja" autocomplete="off"><div id="res"></div>
+      <div id="cas"></div>
+      <button class="btn sec" id="reset" style="margin-top:14px">Kosongkan pilihan</button>
+    </div>
+    <div class="card">
+      <h2>2. Isi data SPJ</h2>
+      <div id="info" class="info" style="display:none"></div>
+      <label for="penerima">Dibayarkan kepada (penerima / toko / vendor)</label>
+      <input id="penerima" list="pl" autocomplete="off"><datalist id="pl"></datalist>
+      <div class="two"><div><label for="nilai">Nilai (Rp)</label><input id="nilai" type="number" min="0" inputmode="numeric"></div>
+      <div><label for="tgl">Tanggal (boleh kosong)</label><input id="tgl" type="date"></div></div>
+      <div id="tbl" style="font-size:12.5px;color:var(--mute);margin-top:4px"></div>
+      <label for="uraian">Untuk pembayaran</label><textarea id="uraian"></textarea>
+      <label for="bukti">Kuitansi/bukti pembelian (isi bila ada)</label><input id="bukti" value="-">
+      <div class="row"><button class="btn" id="svp">Simpan dan cetak</button><button class="btn sec" id="sv">Simpan saja</button></div>
+    </div>
+  </div>
+</section>
+<section id="t-riwayat" class="tab"><div class="card">
+  <div class="row" style="margin:0 0 12px"><input id="fq" placeholder="Cari penerima, uraian, atau kode" style="max-width:340px">
+  <button class="btn" id="pr">Cetak terpilih</button><button class="btn sec" id="rf">Muat ulang</button><button class="btn bad" id="dl">Hapus terpilih</button></div>
+  <div id="lst"></div></div></section>
+<section id="t-atur" class="tab"><div class="grid">
+  <div class="card"><h2>Satuan kerja dan pejabat</h2>
+    <div class="two"><div><label for="a_satker">Kode satker</label><input id="a_satker"></div><div><label for="a_tahun">Tahun anggaran</label><input id="a_tahun" type="number"></div></div>
+    <label for="a_nama">Nama satker</label><input id="a_nama">
+    <div class="two"><div><label for="a_ppk">PPK / a.n. KPA</label><input id="a_ppk"></div><div><label for="a_ppkn">NIP PPK</label><input id="a_ppkn"></div>
+    <div><label for="a_bend">Bendahara Pengeluaran</label><input id="a_bend"></div><div><label for="a_bendn">NIP Bendahara</label><input id="a_bendn"></div>
+    <div><label for="a_pj">Pejabat yang bertanggung jawab</label><input id="a_pj"></div><div><label for="a_pjn">NIP</label><input id="a_pjn"></div></div>
+    <div class="row"><button class="btn" id="saveset">Simpan untuk semua pengguna</button></div></div>
+  <div class="card"><h2>Koneksi database (Google Drive)</h2>
+    <label for="c_api">URL Apps Script (…/exec)</label><input id="c_api" placeholder="https://script.google.com/macros/s/…/exec">
+    <label for="c_key">Kunci akses</label><input id="c_key" type="password" autocomplete="off">
+    <label for="c_op">Nama Anda (tercatat di tiap SPJ)</label><input id="c_op">
+    <div class="row"><button class="btn" id="savecfg">Simpan koneksi</button></div>
+    <div class="info">URL dan kunci disimpan di browser ini saja. Kosongkan URL untuk memakai penyimpanan lokal sebagai uji coba.</div></div>
+</div></section>
+</main>
+<div id="pa"></div><div id="toast" role="status"></div>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rp=n=>Number(n||0).toLocaleString('id-ID');
+const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const DEF={satker:'418323',tahun:2026,nama:'BADAN NARKOTIKA NASIONAL KABUPATEN KEPULAUAN SANGIHE',ppk:'MEYLAND MANARAT, SH',ppkn:'198305072010012007',bend:'MELKY MEIKU LANIENGKA',bendn:'198405172008011003',pj:'NUR HUDA LUBIS, S.Psi',pjn:'199508032022031002'};
+let cfg=JSON.parse(localStorage.espj_cfg||'{}'),ST={...DEF},LIST=[],sel={},cur=null,editId=null;
+RKA.forEach((r,i)=>r.rid=i);
+const LV=[['keg','Kegiatan',r=>r.keg,r=>r.keg+' – '+r.kegNama],
+['kro','Output (KRO)',r=>r.kro+(r.tambahan?'+':''),r=>r.kro+' – '+r.kroNama+(r.tambahan?' (penambahan alokasi)':' (base line)')],
+['ro','Rincian output (RO)',r=>r.ro,r=>r.ro+' – '+r.roNama],['komp','Komponen',r=>r.komp,r=>r.komp+' – '+r.kompNama],
+['sub','Subkomponen',r=>r.sub,r=>r.sub+' – '+r.subNama],['akun','Akun',r=>r.akun,r=>r.akun+' – '+r.akunNama],
+['rid','Detil belanja',r=>String(r.rid),r=>r.uraian+' — Rp '+rp(r.jumlah)+(r.blokir?' (diblokir)':'')]];
+const mak=r=>[r.prog,r.ro,r.komp,r.sub,r.akun].join('.').replace(r.prog+'.'+r.ro,r.prog+'.'+r.ro);
+const akunKw=r=>r.keg+'-'+r.kro.split('.')[1]+'-'+r.akun;
+const used=(rid,ex)=>LIST.filter(x=>x.rid==rid&&x.id!=ex).reduce((a,x)=>a+(+x.nilai||0),0);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
+function tb(n){const s=['','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas'];
+const f=n=>{n=Math.floor(n);if(n<12)return s[n];if(n<20)return f(n-10)+' belas';if(n<100)return f(n/10)+' puluh '+f(n%10);if(n<200)return 'seratus '+f(n-100);if(n<1000)return f(n/100)+' ratus '+f(n%100);if(n<2000)return 'seribu '+f(n-1000);if(n<1e6)return f(n/1000)+' ribu '+f(n%1000);if(n<1e9)return f(n/1e6)+' juta '+f(n%1e6);return f(n/1e9)+' miliar '+f(n%1e9)};
+return (n?f(n):'nol').replace(/\s+/g,' ').trim().replace(/\b\w/g,c=>c.toUpperCase())+' Rupiah'}
+/* ---------- penyimpanan: Apps Script (Drive) atau lokal ---------- */
+async function api(a,d={}){
+  if(!cfg.api){const db=JSON.parse(localStorage.espj_db||'{"spj":[],"set":null}');
+    if(a=='save'){const i=db.spj.findIndex(x=>x.id==d.item.id);i<0?db.spj.push(d.item):db.spj[i]=d.item}
+    if(a=='del')db.spj=db.spj.filter(x=>!d.ids.includes(x.id));if(a=='set')db.set=d.set;
+    localStorage.espj_db=JSON.stringify(db);return db}
+  const r=await fetch(cfg.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:cfg.key,action:a,...d})});
+  const j=await r.json();if(j.error)throw new Error(j.error);return j}
+async function load(){
+  try{const j=await api('list');LIST=(j.spj||[]).sort((a,b)=>b.ts-a.ts);if(j.set)ST={...DEF,...j.set};
+    $('#dot').className=cfg.api?'ok':'';$('#stat').textContent=cfg.api?'Tersambung ke Google Drive':'Mode lokal (belum tersambung)'}
+  catch(e){$('#dot').className='';$('#stat').textContent='Gagal terhubung';toast(e.message)}
+  fillSet();drawList();$('#pl').innerHTML=[...new Set(LIST.map(x=>x.penerima))].map(v=>`<option value="${esc(v)}">`).join('')}
+/* ---------- pilihan bertingkat dari RKA ---------- */
+function drawCas(){
+  if(!$('#cas').children.length)$('#cas').innerHTML=LV.map(l=>`<label for="s_${l[0]}">${l[1]}</label><select id="s_${l[0]}"></select>`).join('');
+  let rows=RKA;
+  LV.forEach(([k,lab,vf,lf])=>{const m=new Map();rows.forEach(r=>{const v=vf(r);if(!m.has(v))m.set(v,lf(r))});
+    if(m.size==1&&k!='rid'&&!sel[k])sel[k]=[...m.keys()][0];if(!m.has(sel[k]))sel[k]='';
+    const el=$('#s_'+k);el.disabled=!m.size;
+    el.innerHTML=`<option value="">${m.size?'Pilih '+lab.toLowerCase():'—'}</option>`+[...m].map(([v,l])=>`<option value="${esc(v)}"${v==sel[k]?' selected':''}>${esc(l)}</option>`).join('');
+    rows=sel[k]?rows.filter(r=>vf(r)==sel[k]):[]});
+  const part=RKA.filter(r=>LV.every(([k,,vf])=>!sel[k]||vf(r)==sel[k])),f=part[0];
+  const S=[['Program',sel.keg&&f.prog],['Kegiatan',sel.keg],['KRO',sel.kro&&f.kro.slice(5)],['RO',sel.ro&&f.ro.slice(-3)],['Komp',sel.komp],['Sub',sel.sub],['Akun',sel.akun]];
+  $('#seg').innerHTML=S.map(([n,v])=>`<span class="${v?'f':''}"><i>${n}</i>${v||'···'}</span>`).join('');
+  cur=sel.rid?RKA[+sel.rid]:null}
+function pick(keepForm){
+  drawCas();const info=$('#info');if(!cur){info.style.display='none';return}
+  const u=used(cur.rid,editId),sisa=cur.jumlah-u;info.style.display='block';info.className='info'+(cur.blokir?' w':'');
+  info.innerHTML=`<b>${esc(cur.uraian)}</b><br>Volume ${cur.vol} ${esc(cur.sat)} × Rp ${rp(cur.harga)}. Pagu Rp ${rp(cur.jumlah)}, terpakai Rp ${rp(u)}, <b>sisa Rp ${rp(sisa)}</b>.`+(cur.blokir?'<br><b>Perhatian:</b> detil ini bertanda blokir (*) di RKA. Pastikan blokir sudah dibuka sebelum dibayar.':'');
+  if(keepForm)return;
+  const clean=cur.uraian.replace(/\s*[\[(][^\])]*\b(x|KL|PKT|ORG|KWS|HR)\b[^\])]*[\])]/gi,'').replace(/\s+/g,' ').trim();
+  const kg=/^TANPA/i.test(cur.subNama)||!cur.subNama?cur.kompNama:cur.subNama;
+  $('#uraian').value=`Belanja Barang Berupa ${clean} Kegiatan ${kg} di Kabupaten Kepulauan Sangihe`;
+  $('#nilai').value=Math.max(sisa,0);tbShow()}
+const tbShow=()=>$('#tbl').textContent=$('#nilai').value?'Terbilang: '+tb(+$('#nilai').value):'';
+function setSel(r){sel={};LV.forEach(([k,,vf])=>sel[k]=vf(r));pick()}
+$('#cas').addEventListener('change',e=>{const k=e.target.id.slice(2),i=LV.findIndex(l=>l[0]==k);sel[k]=e.target.value;LV.slice(i+1).forEach(l=>sel[l[0]]='');pick()});
+$('#q').addEventListener('input',e=>{const w=e.target.value.toLowerCase().split(/\s+/).filter(Boolean);
+  $('#res').innerHTML=w.length?RKA.filter(r=>{const t=(r.uraian+' '+r.subNama+' '+r.akunNama+' '+r.roNama).toLowerCase();return w.every(x=>t.includes(x))}).slice(0,8)
+  .map(r=>`<button data-r="${r.rid}"><b>${esc(r.uraian)}</b> — Rp ${rp(r.jumlah)}<br><code>${mak(r)}</code> ${esc(r.subNama)}</button>`).join('')||'<div class="empty">Tidak ada yang cocok</div>':''});
+$('#res').addEventListener('click',e=>{const b=e.target.closest('button');if(b){editId=null;setSel(RKA[+b.dataset.r]);$('#res').innerHTML='';$('#q').value=''}});
+$('#reset').onclick=()=>{sel={};editId=null;['penerima','uraian','nilai','tgl'].forEach(i=>$('#'+i).value='');$('#bukti').value='-';tbShow();pick(true)};
+$('#nilai').addEventListener('input',tbShow);
+async function save(pr){
+  if(!cur)return toast('Pilih detil belanja dari RKA lebih dulu');
+  const nilai=+$('#nilai').value,pen=$('#penerima').value.trim();
+  if(!pen)return toast('Isi nama penerima');if(!nilai)return toast('Isi nilai pembayaran');
+  const sisa=cur.jumlah-used(cur.rid,editId);if(nilai>sisa&&!confirm(`Nilai melebihi sisa pagu (Rp ${rp(sisa)}). Tetap simpan?`))return;
+  const it={id:editId||'S'+Date.now().toString(36),rid:cur.rid,mak:mak(cur),akunKw:akunKw(cur),penerima:pen,nilai,tgl:$('#tgl').value,uraian:$('#uraian').value.trim(),bukti:$('#bukti').value.trim()||'-',by:cfg.op||'',ts:Date.now()};
+  try{await api('save',{item:it});await load();toast('SPJ tersimpan');editId=null;$('#reset').click();if(pr)cetak([it.id])}catch(e){toast(e.message)}}
+$('#sv').onclick=()=>save(0);$('#svp').onclick=()=>save(1);
+/* ---------- riwayat ---------- */
+function drawList(){const q=($('#fq').value||'').toLowerCase(),L=LIST.filter(x=>(x.penerima+x.uraian+x.mak).toLowerCase().includes(q));
+  $('#lst').innerHTML=L.length?`<table><tr><th><input type="checkbox" id="all" aria-label="Pilih semua" style="width:auto"></th><th>Penerima dan uraian</th><th>Kode (MAK)</th><th class="n">Nilai</th><th></th></tr>`+
+  L.map(x=>`<tr><td><input type="checkbox" class="ck" value="${x.id}" style="width:auto" aria-label="Pilih"></td><td><b>${esc(x.penerima)}</b><br><span style="color:var(--mute)">${esc(x.uraian)}</span>${x.by?`<br><small style="color:var(--mute)">dibuat ${esc(x.by)}</small>`:''}</td><td><code>${esc(x.mak)}</code></td><td class="n">Rp ${rp(x.nilai)}</td><td><button class="btn sec" data-e="${x.id}">Ubah</button></td></tr>`).join('')+
+  `<tr><td colspan="3"><b>Jumlah</b></td><td class="n"><b>Rp ${rp(L.reduce((a,x)=>a+x.nilai,0))}</b></td><td></td></tr></table>`:'<div class="empty">Belum ada SPJ. Buat yang pertama di tab Buat SPJ.</div>'}
+$('#fq').oninput=drawList;
+$('#lst').addEventListener('click',e=>{if(e.target.id=='all')$$('.ck').forEach(c=>c.checked=e.target.checked);
+  const b=e.target.closest('[data-e]');if(!b)return;const x=LIST.find(i=>i.id==b.dataset.e);editId=x.id;setSel(RKA[x.rid]);pick(true);
+  $('#penerima').value=x.penerima;$('#nilai').value=x.nilai;$('#tgl').value=x.tgl||'';$('#uraian').value=x.uraian;$('#bukti').value=x.bukti;tbShow();tab('buat')});
+const chosen=()=>$$('.ck:checked').map(c=>c.value);
+$('#pr').onclick=()=>chosen().length?cetak(chosen()):toast('Centang SPJ yang akan dicetak');
+$('#dl').onclick=async()=>{const ids=chosen();if(!ids.length)return toast('Centang SPJ yang akan dihapus');if(!confirm(`Hapus ${ids.length} SPJ? Tidak bisa dibatalkan.`))return;try{await api('del',{ids});await load();toast('Terhapus')}catch(e){toast(e.message)}};
+$('#rf').onclick=load;
+/* ---------- cetak ---------- */
+const tg=t=>{if(t){const[y,m,d]=t.split('-');return `${+d} ${BLN[m-1]} ${y}`}return '\u2003\u2003\u2003 '+BLN[new Date().getMonth()]+' '+ST.tahun};
+const ttd=(n,nip)=>`<b><u>${esc(n)}</u></b><br>NIP. ${esc(nip)}`;
+function spby(x){const r=RKA[x.rid]||{prog:x.mak.split('.').slice(0,3).join('.')};return `<section class="pg"><h3>${esc(ST.nama)}</h3><h3 style="margin-bottom:10px">SURAT PERINTAH BAYAR</h3>
+<p class="c">Tanggal : ${tg(x.tgl)} &nbsp;&nbsp; Nomor : ........../PB/${ST.satker}/${ST.tahun}</p>
+<p>Saya yang bertanda tangan di bawah ini selaku Pejabat Pembuat Komitmen memerintahkan Bendahara Pengeluaran<br>agar melakukan pembayaran sejumlah :</p>
+<p class="amt">Rp. ${rp(x.nilai)},00</p><p class="tb">${tb(x.nilai)}</p>
+<table class="kv"><tr><td>Kepada</td><td>:</td><td>${esc(x.penerima)}</td></tr><tr><td>Untuk Pembayaran</td><td>:</td><td>${esc(x.uraian)}</td></tr>
+<tr><td>Atas dasar</td><td>:</td><td>1. Kuitansi/bukti pembelian : ${esc(x.bukti)}<br>2. Nota/bukti penerimaan barang/jasa/(bukti lainnya) : ........................</td></tr></table>
+<p style="margin-top:14px">Dibebankan pada :</p><table class="kv"><tr><td>Kegiatan, output, MAK</td><td>:</td><td>${x.mak}</td></tr><tr><td>Kode</td><td>:</td><td>${r.prog}</td></tr></table>
+<table class="sg"><tr><td>Setuju/lunas dibayar, tanggal<br>............<br>Bendahara Pengeluaran<div class="sp"></div>${ttd(ST.bend,ST.bendn)}</td>
+<td>Diterima tanggal ............<br>Penerima Uang/ Uang Muka<div class="sp" style="height:78px"></div>.....................</td>
+<td>Kab. Kepulauan Sangihe, ${tg(x.tgl)}<br>A.n Kuasa Pengguna Anggaran<br>Pejabat Pembuat Komitmen<div class="sp"></div>${ttd(ST.ppk,ST.ppkn)}</td></tr></table></section>`}
+function kw(x){return `<section class="pg"><table class="hd"><tr><td>Tahun Anggaran</td><td>:</td><td>${ST.tahun}</td></tr><tr><td>Nomor Bukti</td><td>:</td><td>........../KW/${ST.satker}/${ST.tahun}</td></tr>
+<tr><td>Akun</td><td>:</td><td>${x.akunKw}</td></tr><tr><td>Kepada</td><td>:</td><td>${esc(x.penerima)}</td></tr><tr><td>Satker</td><td>:</td><td>${ST.satker} - ${esc(ST.nama)}</td></tr></table>
+<div class="ttl">Kuitansi/ Bukti Pembayaran</div>
+<table class="kv"><tr><td>Sudah Terima Dari</td><td>:</td><td>Pejabat Pembuat Komitmen<br>Satker ${esc(ST.nama)}</td></tr>
+<tr><td>Jumlah Uang</td><td>:</td><td><b>Rp. ${rp(x.nilai)},00</b></td></tr><tr><td>Terbilang</td><td>:</td><td><i>${tb(x.nilai)}</i></td></tr>
+<tr><td>Kuitansi Supplier</td><td>:</td><td>${x.bukti=='-'?'':esc(x.bukti)}</td></tr><tr><td>Untuk Pembayaran</td><td>:</td><td>${esc(x.uraian)}</td></tr></table>
+<table class="sg" style="margin-top:34px"><tr><td style="text-align:left">&nbsp;</td><td></td><td>KAB. KEPULAUAN SANGIHE, ${tg(x.tgl)}<br>PENERIMA UANG<div class="sp"></div><b><u>${esc(x.penerima)}</u></b></td></tr>
+<tr><td>a.n. Kuasa Pengguna Anggaran<br>Pejabat Pembuat Komitmen<div class="sp"></div>${ttd(ST.ppk,ST.ppkn)}</td><td></td><td>Lunas dibayar, ${tg(x.tgl)}<br>Bendahara Pengeluaran<div class="sp"></div>${ttd(ST.bend,ST.bendn)}</td></tr></table>
+<p style="margin-top:26px">Barang/pekerjaan tersebut telah diterima/diselesaikan dengan lengkap dan baik.<br>Pejabat yang bertanggung jawab<div class="sp"></div>${ttd(ST.pj,ST.pjn)}</p></section>`}
+function cetak(ids){$('#pa').innerHTML=LIST.filter(x=>ids.includes(x.id)).map(x=>spby(x)+kw(x)).join('');setTimeout(()=>print(),200)}
+/* ---------- pengaturan dan tab ---------- */
+const AF=['satker','tahun','nama','ppk','ppkn','bend','bendn','pj','pjn'];
+function fillSet(){AF.forEach(k=>$('#a_'+k).value=ST[k]);$('#c_api').value=cfg.api||'';$('#c_key').value=cfg.key||'';$('#c_op').value=cfg.op||''}
+$('#saveset').onclick=async()=>{AF.forEach(k=>ST[k]=$('#a_'+k).value.trim());try{await api('set',{set:ST});toast('Pengaturan tersimpan')}catch(e){toast(e.message)}};
+$('#savecfg').onclick=()=>{cfg={api:$('#c_api').value.trim(),key:$('#c_key').value,op:$('#c_op').value.trim()};localStorage.espj_cfg=JSON.stringify(cfg);load().then(()=>toast('Koneksi disimpan'))};
+function tab(t){$$('.tab').forEach(s=>s.classList.toggle('on',s.id=='t-'+t));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t))}
+$$('nav button').forEach(b=>b.onclick=()=>{tab(b.dataset.t);if(b.dataset.t=='riwayat')load()});
+setInterval(()=>{if(cfg.api&&!document.hidden&&$('#t-riwayat').classList.contains('on'))load()},45000);
+drawCas();load();
+</script>
+</body>
+</html>
