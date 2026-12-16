@@ -27,7 +27,7 @@ textarea{min-height:92px;resize:vertical}select:disabled{background:#f0f3ef;colo
 .btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--acc);color:#fff}.btn.sec{background:var(--acc2);color:var(--acc)}.btn.bad{background:#fbe6e4;color:var(--bad)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .info{background:var(--acc2);border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:12px}.info.w{background:var(--warn2);color:var(--warn)}
-#res button{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;margin-top:5px;padding:7px 10px;font:inherit;font-size:13px;cursor:pointer}#res b{color:var(--acc)}
+#res button,#hres button{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;margin-top:5px;padding:7px 10px;font:inherit;font-size:13px;cursor:pointer}#res b,#hres b{color:var(--acc)}#hres{max-height:330px;overflow:auto}
 table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;font-size:12px;color:var(--mute);padding:8px;border-bottom:2px solid var(--line)}td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 td.n,th.n{text-align:right;white-space:nowrap}code{font:600 12px 'JetBrains Mono',monospace;color:var(--acc)}.empty{padding:30px;text-align:center;color:var(--mute)}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;z-index:9}#toast.on{opacity:1}
@@ -37,6 +37,8 @@ td.n,th.n{text-align:right;white-space:nowrap}code{font:600 12px 'JetBrains Mono
 .pg .amt{font-weight:700;font-size:15px;margin:10px 0 0}.pg .tb{font-style:italic;margin:2px 0 12px}
 .sg{width:100%;margin-top:18px;text-align:center}.sg td{border:0;vertical-align:top;width:33%}.sp{height:62px}
 .hd{float:right;width:300px}.hd td{border:0;padding:1px 3px}.ttl{clear:both;text-align:center;font-weight:700;font-size:16px;text-decoration:underline;margin:70px 0 16px}
+.hi{min-width:90px;padding:6px 8px;font-size:13px}#htbl td{padding:5px 4px}#htot{margin-top:12px;font-size:14px}
+.nm{width:100%;border-collapse:collapse;margin-top:8px}.nm th,.nm td{border:1px solid #000;padding:4px 5px;font-size:11px;color:#000;vertical-align:top}.nm th{text-align:center}.nm tr{page-break-inside:avoid}.nm td.c{text-align:center}.nm td.n{text-align:right;white-space:nowrap}
 @media print{@page{size:A4;margin:12mm}body{background:#fff}body>*:not(#pa){display:none!important}#pa{display:block}}
 </style>
 </head>
@@ -44,7 +46,7 @@ td.n,th.n{text-align:right;white-space:nowrap}code{font:600 12px 'JetBrains Mono
 <header>
   <h1>e-SPJ BNNK Kepulauan Sangihe<small>SPBY dan Kuitansi dari RKA TA 2026</small></h1>
   <span style="font-size:12.5px"><i id="dot"></i><span id="stat">Mode lokal</span></span>
-  <nav><button data-t="buat" class="on">Buat SPJ</button><button data-t="riwayat">Riwayat</button><button data-t="atur">Pengaturan</button></nav>
+  <nav><button data-t="buat" class="on">Buat SPJ</button><button data-t="honor">Honor (Nominatif)</button><button data-t="riwayat">Riwayat</button><button data-t="atur">Pengaturan</button></nav>
 </header>
 <main>
 <section id="t-buat" class="tab on">
@@ -69,6 +71,41 @@ td.n,th.n{text-align:right;white-space:nowrap}code{font:600 12px 'JetBrains Mono
       <label for="bukti">Kuitansi/bukti pembelian (isi bila ada)</label><input id="bukti" value="-">
       <div class="row"><button class="btn" id="svp">Simpan dan cetak</button><button class="btn sec" id="sv">Simpan saja</button></div>
     </div>
+  </div>
+</section>
+<section id="t-honor" class="tab">
+  <div class="grid">
+    <div class="card">
+      <h2>1. Pilih belanja honor dari RKA</h2>
+      <label for="hq">Cari (kosongkan untuk melihat semua belanja honor, narasumber, dan jasa profesi)</label>
+      <input id="hq" placeholder="Mis. narasumber, honor output, nama kegiatan" autocomplete="off"><div id="hres"></div>
+      <button class="btn sec" id="hreset" style="margin-top:14px">Kosongkan semua isian</button>
+    </div>
+    <div class="card">
+      <h2>2. Data pembayaran</h2>
+      <div id="hinfo" class="info" style="display:none"></div>
+      <label for="hjenis">Jenis honor</label>
+      <select id="hjenis"><option value="narasumber">Honorarium narasumber / jasa profesi</option><option value="output">Honor output kegiatan (panitia / tim)</option><option value="operasional">Honor operasional satuan kerja</option></select>
+      <div class="two"><div><label for="htgl">Tanggal (boleh kosong)</label><input id="htgl" type="date"></div>
+      <div><label for="hbukti">Dasar / SK / surat tugas</label><input id="hbukti" value="-"></div></div>
+      <label for="huraian">Untuk pembayaran</label><textarea id="huraian"></textarea>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h2>3. Daftar penerima (nominatif)</h2>
+    <div style="overflow-x:auto"><table id="htbl"></table></div>
+    <div class="row">
+      <button class="btn sec" id="hadd">+ Tambah penerima</button>
+      <button class="btn sec" id="hbulkbtn">+ Tempel banyak nama sekaligus</button>
+    </div>
+    <div id="hbulkbox" style="display:none">
+      <label for="hbulk">Satu orang per baris. Boleh tambah NIP di belakang nama, dipisah titik koma (;) atau tab. Bisa langsung tempel dari Excel.</label>
+      <textarea id="hbulk" placeholder="Budi Santoso; 198001012005011001&#10;Siti Rahma; 198505052010012002"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn" id="hbulkadd">Tambahkan ke daftar</button></div>
+    </div>
+    <div id="htot"></div><div id="hter" style="font-size:12.5px;color:var(--mute);margin-top:4px"></div>
+    <div class="info w">Nama dan status pajak boleh dikosongkan dulu (mis. narasumber belum diketahui). Di cetakan bagian itu menjadi titik-titik untuk diisi tangan, dan bisa dilengkapi kemudian lewat tab Riwayat > Ubah. Tarif pajak terisi otomatis menurut status yang dipilih, tetapi kolom Tarif % masih bisa diubah. Pastikan dulu dengan Bendahara bila ada kasus khusus (mis. total honor setahun sudah besar).</div>
+    <div class="row"><button class="btn" id="hsvp">Simpan dan cetak (SPBY + Kuitansi + Daftar Nominatif)</button><button class="btn sec" id="hsv">Simpan saja</button></div>
   </div>
 </section>
 <section id="t-riwayat" class="tab"><div class="card">
@@ -108,7 +145,7 @@ const LV=[['keg','Kegiatan',r=>r.keg,r=>r.keg+' – '+r.kegNama],
 ['rid','Detil belanja',r=>String(r.rid),r=>r.uraian+' — Rp '+rp(r.jumlah)+(r.blokir?' (diblokir)':'')]];
 const mak=r=>[r.prog,r.ro,r.komp,r.sub,r.akun].join('.').replace(r.prog+'.'+r.ro,r.prog+'.'+r.ro);
 const akunKw=r=>r.keg+'-'+r.kro.split('.')[1]+'-'+r.akun;
-const used=(rid,ex)=>LIST.filter(x=>x.rid==rid&&x.id!=ex).reduce((a,x)=>a+(+x.nilai||0),0);
+const used=(rid,ex)=>LIST.filter(x=>x.id!=ex).reduce((a,x)=>a+(x.tipe=='honor'?(x.rows||[]).filter(o=>(o.rid??x.rid)==rid).reduce((t,o)=>t+calc(o).b,0):(x.rid==rid?(+x.nilai||0):0)),0);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
 function tb(n){const s=['','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas'];
 const f=n=>{n=Math.floor(n);if(n<12)return s[n];if(n<20)return f(n-10)+' belas';if(n<100)return f(n/10)+' puluh '+f(n%10);if(n<200)return 'seratus '+f(n-100);if(n<1000)return f(n/100)+' ratus '+f(n%100);if(n<2000)return 'seribu '+f(n-1000);if(n<1e6)return f(n/1000)+' ribu '+f(n%1000);if(n<1e9)return f(n/1e6)+' juta '+f(n%1e6);return f(n/1e9)+' miliar '+f(n%1e9)};
@@ -168,11 +205,11 @@ $('#sv').onclick=()=>save(0);$('#svp').onclick=()=>save(1);
 /* ---------- riwayat ---------- */
 function drawList(){const q=($('#fq').value||'').toLowerCase(),L=LIST.filter(x=>(x.penerima+x.uraian+x.mak).toLowerCase().includes(q));
   $('#lst').innerHTML=L.length?`<table><tr><th><input type="checkbox" id="all" aria-label="Pilih semua" style="width:auto"></th><th>Penerima dan uraian</th><th>Kode (MAK)</th><th class="n">Nilai</th><th></th></tr>`+
-  L.map(x=>`<tr><td><input type="checkbox" class="ck" value="${x.id}" style="width:auto" aria-label="Pilih"></td><td><b>${esc(x.penerima)}</b><br><span style="color:var(--mute)">${esc(x.uraian)}</span>${x.by?`<br><small style="color:var(--mute)">dibuat ${esc(x.by)}</small>`:''}</td><td><code>${esc(x.mak)}</code></td><td class="n">Rp ${rp(x.nilai)}</td><td><button class="btn sec" data-e="${x.id}">Ubah</button></td></tr>`).join('')+
+  L.map(x=>`<tr><td><input type="checkbox" class="ck" value="${x.id}" style="width:auto" aria-label="Pilih"></td><td><b>${esc(x.penerima)}</b>${x.tipe=='honor'?` <small style="color:var(--acc)">· Honor ${x.rows.length} orang${x.kurang?` · <span style="color:var(--warn)">${x.kurang} baris belum lengkap</span>`:`, PPh Rp ${rp(x.pajak)}`}</small>`:''}<br><span style="color:var(--mute)">${esc(x.uraian)}</span>${x.by?`<br><small style="color:var(--mute)">dibuat ${esc(x.by)}</small>`:''}</td><td><code>${esc(x.mak)}</code></td><td class="n">Rp ${rp(x.nilai)}</td><td><button class="btn sec" data-e="${x.id}">Ubah</button></td></tr>`).join('')+
   `<tr><td colspan="3"><b>Jumlah</b></td><td class="n"><b>Rp ${rp(L.reduce((a,x)=>a+x.nilai,0))}</b></td><td></td></tr></table>`:'<div class="empty">Belum ada SPJ. Buat yang pertama di tab Buat SPJ.</div>'}
 $('#fq').oninput=drawList;
 $('#lst').addEventListener('click',e=>{if(e.target.id=='all')$$('.ck').forEach(c=>c.checked=e.target.checked);
-  const b=e.target.closest('[data-e]');if(!b)return;const x=LIST.find(i=>i.id==b.dataset.e);editId=x.id;setSel(RKA[x.rid]);pick(true);
+  const b=e.target.closest('[data-e]');if(!b)return;const x=LIST.find(i=>i.id==b.dataset.e);if(x.tipe=='honor')return hLoad(x);editId=x.id;setSel(RKA[x.rid]);pick(true);
   $('#penerima').value=x.penerima;$('#nilai').value=x.nilai;$('#tgl').value=x.tgl||'';$('#uraian').value=x.uraian;$('#bukti').value=x.bukti;tbShow();tab('buat')});
 const chosen=()=>$$('.ck:checked').map(c=>c.value);
 $('#pr').onclick=()=>chosen().length?cetak(chosen()):toast('Centang SPJ yang akan dicetak');
@@ -185,7 +222,7 @@ function spby(x){const r=RKA[x.rid]||{prog:x.mak.split('.').slice(0,3).join('.')
 <p class="c">Tanggal : ${tg(x.tgl)} &nbsp;&nbsp; Nomor : ........../PB/${ST.satker}/${ST.tahun}</p>
 <p>Saya yang bertanda tangan di bawah ini selaku Pejabat Pembuat Komitmen memerintahkan Bendahara Pengeluaran<br>agar melakukan pembayaran sejumlah :</p>
 <p class="amt">Rp. ${rp(x.nilai)},00</p><p class="tb">${tb(x.nilai)}</p>
-<table class="kv"><tr><td>Kepada</td><td>:</td><td>${esc(x.penerima)}</td></tr><tr><td>Untuk Pembayaran</td><td>:</td><td>${esc(x.uraian)}</td></tr>
+<table class="kv"><tr><td>Kepada</td><td>:</td><td>${esc(x.penerima)}</td></tr><tr><td>Untuk Pembayaran</td><td>:</td><td>${esc(x.uraian)}</td></tr>${hRinc(x)}
 <tr><td>Atas dasar</td><td>:</td><td>1. Kuitansi/bukti pembelian : ${esc(x.bukti)}<br>2. Nota/bukti penerimaan barang/jasa/(bukti lainnya) : ........................</td></tr></table>
 <p style="margin-top:14px">Dibebankan pada :</p><table class="kv"><tr><td>Kegiatan, output, MAK</td><td>:</td><td>${x.mak}</td></tr><tr><td>Kode</td><td>:</td><td>${r.prog}</td></tr></table>
 <table class="sg"><tr><td>Setuju/lunas dibayar, tanggal<br>............<br>Bendahara Pengeluaran<div class="sp"></div>${ttd(ST.bend,ST.bendn)}</td>
@@ -196,20 +233,117 @@ function kw(x){return `<section class="pg"><table class="hd"><tr><td>Tahun Angga
 <div class="ttl">Kuitansi/ Bukti Pembayaran</div>
 <table class="kv"><tr><td>Sudah Terima Dari</td><td>:</td><td>Pejabat Pembuat Komitmen<br>Satker ${esc(ST.nama)}</td></tr>
 <tr><td>Jumlah Uang</td><td>:</td><td><b>Rp. ${rp(x.nilai)},00</b></td></tr><tr><td>Terbilang</td><td>:</td><td><i>${tb(x.nilai)}</i></td></tr>
-<tr><td>Kuitansi Supplier</td><td>:</td><td>${x.bukti=='-'?'':esc(x.bukti)}</td></tr><tr><td>Untuk Pembayaran</td><td>:</td><td>${esc(x.uraian)}</td></tr></table>
-<table class="sg" style="margin-top:34px"><tr><td style="text-align:left">&nbsp;</td><td></td><td>KAB. KEPULAUAN SANGIHE, ${tg(x.tgl)}<br>PENERIMA UANG<div class="sp"></div><b><u>${esc(x.penerima)}</u></b></td></tr>
+<tr><td>Kuitansi Supplier</td><td>:</td><td>${x.bukti=='-'?'':esc(x.bukti)}</td></tr><tr><td>Untuk Pembayaran</td><td>:</td><td>${esc(x.uraian)}</td></tr>${hRinc(x)}</table>
+<table class="sg" style="margin-top:34px"><tr><td style="text-align:left">&nbsp;</td><td></td><td>KAB. KEPULAUAN SANGIHE, ${tg(x.tgl)}<br>PENERIMA UANG<div class="sp"></div>${x.tipe=='honor'?'<small>(sesuai tanda tangan pada daftar nominatif terlampir)</small>':'<b><u>'+esc(x.penerima)+'</u></b>'}</td></tr>
 <tr><td>a.n. Kuasa Pengguna Anggaran<br>Pejabat Pembuat Komitmen<div class="sp"></div>${ttd(ST.ppk,ST.ppkn)}</td><td></td><td>Lunas dibayar, ${tg(x.tgl)}<br>Bendahara Pengeluaran<div class="sp"></div>${ttd(ST.bend,ST.bendn)}</td></tr></table>
 <p style="margin-top:26px">Barang/pekerjaan tersebut telah diterima/diselesaikan dengan lengkap dan baik.<br>Pejabat yang bertanggung jawab<div class="sp"></div>${ttd(ST.pj,ST.pjn)}</p></section>`}
-function cetak(ids){$('#pa').innerHTML=LIST.filter(x=>ids.includes(x.id)).map(x=>spby(x)+kw(x)).join('');setTimeout(()=>print(),200)}
+function cetak(ids){$('#pa').innerHTML=LIST.filter(x=>ids.includes(x.id)).map(x=>spby(x)+kw(x)+(x.tipe=='honor'?nom(x):'')).join('');setTimeout(()=>print(),200)}
+/* ---------- honor / daftar nominatif ---------- */
+const PJK=[['asn12','ASN Gol. I/II (0%)',0],['asn3','ASN Gol. III (5%)',5],['asn4','ASN Gol. IV (15%)',15],
+['np','Non-ASN narasumber, ber-NPWP (2,5%)',2.5],['npx','Non-ASN narasumber, tanpa NPWP (3%)',3],
+['pk','Non-ASN panitia, ber-NPWP (5%)',5],['pkx','Non-ASN panitia, tanpa NPWP (6%)',6],['nol','Tanpa potongan (0%)',0]];
+const HAK=['521213','521115','522151'];
+const HJ={narasumber:['HONORARIUM NARASUMBER / JASA PROFESI','Honorarium Narasumber pada Kegiatan'],output:['HONOR OUTPUT KEGIATAN','Honor Output Kegiatan'],operasional:['HONOR OPERASIONAL SATUAN KERJA','Honor Operasional Satuan Kerja']};
+let hG=[],hgrp=null,hrows=[],hEdit=null;
+const num=v=>+v||0;
+const tentu=r=>!!r.jns||(r.pct!==''&&r.pct!=null);
+const calc=r=>{const b=Math.round(num(r.vol)*num(r.tarif)),t=tentu(r),p=t?Math.floor(b*num(r.pct)/100):0;return{b,p,n:b-p,t}};
+const DOT='……………………';
+const lab=r=>r.uraian.replace(/\s*[\[(][^\])]*\b(x|KL|PKT|ORG|KWS|HR|OK|JP|OJ|OH|BLN|BL|PAX)\b[^\])]*[\])]/gi,'').replace(/\s*[\[(][^\])]*$/,'').replace(/\s+/g,' ').trim();
+const hBlank=r=>!r.nama.trim()&&!r.nip.trim()&&!r.jns;
+const hRole=r=>({rid:r.rid,peran:lab(r),tarif:r.harga});
+const hNew=()=>({nama:'',nip:'',...hRole(hgrp[0]),vol:1,jns:'',pct:''});
+const hKeg=g=>/^TANPA/i.test(g[0].subNama)||!g[0].subNama?g[0].kompNama:g[0].subNama;
+const hUr=(g,j)=>`Pembayaran ${HJ[j][1]} ${hKeg(g)} di Kabupaten Kepulauan Sangihe`;
+const hRinc=x=>x.tipe=='honor'?`<tr><td>Rincian</td><td>:</td><td>Jumlah bruto Rp ${rp(x.nilai)}`+(x.belum>0?`. PPh Pasal 21 dipotong sesuai status masing-masing penerima pada daftar nominatif terlampir.`:`, dipotong PPh Pasal 21 Rp ${rp(x.pajak)}, diterima bersih Rp ${rp(x.nilai-x.pajak)}.`)+` Penerima ${x.rows.length} orang, sesuai daftar nominatif terlampir.</td></tr>`:'';
+function hList(){const w=($('#hq').value||'').toLowerCase().split(/\s+/).filter(Boolean),M=new Map();
+  RKA.forEach(r=>{const k=mak(r);if(!M.has(k))M.set(k,[]);M.get(k).push(r)});
+  const t=g=>(g.map(r=>r.uraian).join(' ')+' '+g[0].subNama+' '+g[0].kompNama+' '+g[0].akunNama+' '+g[0].roNama).toLowerCase();
+  hG=[...M.values()].filter(g=>w.length?w.every(x=>t(g).includes(x)):HAK.includes(g[0].akun)).slice(0,40);
+  $('#hres').innerHTML=hG.map((g,i)=>`<button data-g="${i}"><b>${esc(hKeg(g))}</b> — ${esc(g[0].akunNama)}<br><code>${mak(g[0])}</code><br><span style="color:var(--mute)">${g.map(r=>esc(lab(r))+' Rp '+rp(r.jumlah)).join(' · ')}</span></button>`).join('')||'<div class="empty">Tidak ada yang cocok</div>'}
+$('#hq').addEventListener('input',hList);
+$('#hres').addEventListener('click',e=>{const b=e.target.closest('button');if(b){hEdit=null;hPick(hG[+b.dataset.g]);toast('Belanja dipilih, lanjut isi daftar penerima')}});
+function hPick(g){hgrp=g;const a=g[0].akun,j=a=='522151'?'narasumber':a=='521115'?'operasional':'output';
+  $('#hjenis').value=j;$('#huraian').value=hUr(g,j);
+  const keep=hrows.filter(r=>!hBlank(r)).map(r=>({...r,...hRole(g[0])}));
+  hrows=keep.length?keep:[hNew()];hInfo();hDraw()}
+function hInfo(){const i=$('#hinfo');if(!hgrp){i.style.display='none';return}
+  i.style.display='block';i.className='info'+(hgrp.some(g=>g.blokir)?' w':'');
+  i.innerHTML=`<code>${mak(hgrp[0])}</code><br><b>${esc(hgrp[0].akunNama)}</b> — ${esc(hKeg(hgrp))}<br>`+
+  hgrp.map(g=>{const u=used(g.rid,hEdit);return `• ${esc(lab(g))}: ${g.vol} ${esc(g.sat)} × Rp ${rp(g.harga)}. Pagu Rp ${rp(g.jumlah)}, terpakai Rp ${rp(u)}, <b>sisa Rp ${rp(g.jumlah-u)}</b>${g.blokir?' <b>(diblokir *)</b>':''}`}).join('<br>')+
+  (hgrp.some(g=>g.blokir)?'<br><b>Perhatian:</b> ada detil bertanda blokir (*) di RKA. Pastikan blokir sudah dibuka sebelum dibayar.':'')}
+function hDraw(){
+  if(!hgrp){$('#htbl').innerHTML='<tr><td class="empty">Pilih belanja honor di kotak 1 lebih dulu.</td></tr>';hTot();return}
+  $('#htbl').innerHTML=hrows.length?`<tr><th>No</th><th>Nama</th><th>NIP / NPWP</th><th>Jabatan (sesuai RKA)</th><th>Vol</th><th>Tarif satuan (Rp)</th><th>Status pajak</th><th>Tarif %</th><th class="n">Bruto</th><th class="n">PPh 21</th><th class="n">Diterima</th><th></th></tr>`+
+  hrows.map((r,i)=>`<tr data-i="${i}"><td>${i+1}</td>
+  <td><input class="hi" style="min-width:170px" data-f="nama" aria-label="Nama" value="${esc(r.nama)}"></td>
+  <td><input class="hi" style="min-width:150px" data-f="nip" aria-label="NIP atau NPWP" value="${esc(r.nip)}"></td>
+  <td><select class="hi" style="min-width:200px" data-f="rid" aria-label="Jabatan">${hgrp.map(g=>`<option value="${g.rid}"${g.rid==r.rid?' selected':''}>${esc(lab(g))} (Rp ${rp(g.harga)}/${esc(g.sat)})</option>`).join('')}</select></td>
+  <td><input class="hi" style="min-width:60px;width:64px" type="number" min="0" step="any" data-f="vol" aria-label="Volume" value="${esc(r.vol)}"></td>
+  <td><input class="hi" style="min-width:110px" type="number" min="0" data-f="tarif" aria-label="Tarif satuan" value="${esc(r.tarif)}"></td>
+  <td><select class="hi" style="min-width:210px" data-f="jns" aria-label="Status pajak"><option value="">— pilih status pajak —</option>${PJK.map(p=>`<option value="${p[0]}"${p[0]==r.jns?' selected':''}>${p[1]}</option>`).join('')}</select></td>
+  <td><input class="hi" style="min-width:70px;width:74px" type="number" min="0" max="100" step="0.5" data-f="pct" aria-label="Tarif persen" value="${esc(r.pct)}"></td>
+  <td class="n" id="hb${i}"></td><td class="n" id="hp${i}"></td><td class="n" id="hn${i}"></td>
+  <td><button class="btn bad" data-x="${i}" aria-label="Hapus baris ${i+1}" style="padding:6px 10px">×</button></td></tr>`).join(''):'<tr><td class="empty">Belum ada penerima. Klik “Tambah penerima”.</td></tr>';
+  hrows.forEach((_,i)=>hCalc(i,1));hTot()}
+function hCalc(i,quiet){const c=calc(hrows[i]);$('#hb'+i).textContent=rp(c.b);$('#hp'+i).innerHTML=c.t?rp(c.p):'<small style="color:var(--mute)">belum</small>';$('#hn'+i).textContent=c.t?rp(c.n):'—';if(!quiet)hTot()}
+function hOver(){const per={},out=[];hrows.forEach(r=>per[r.rid]=(per[r.rid]||0)+calc(r).b);
+  Object.keys(per).forEach(k=>{const g=RKA[k],sisa=g.jumlah-used(+k,hEdit);if(per[k]>sisa)out.push([lab(g),sisa])});return out}
+function hTot(){let b=0,p=0,bl=0,nn=0;hrows.forEach(r=>{const c=calc(r);b+=c.b;p+=c.p;if(!c.t)bl++;if(!r.nama.trim())nn++});
+  const w=hgrp?hOver().map(([n,s])=>` <b style="color:var(--bad)">· ${esc(n)} melebihi sisa pagu Rp ${rp(s)}</b>`).join(''):'';
+  $('#htot').innerHTML=`<b>${hrows.length}</b> penerima · Bruto <b>Rp ${rp(b)}</b> · PPh 21 <b>Rp ${rp(p)}</b>${bl?' (sementara)':''} · Diterima bersih <b>Rp ${rp(b-p)}</b>${bl?' (sementara)':''}${w}`+(bl||nn?`<br><small style="color:var(--warn)">${nn?nn+' penerima belum bernama. ':''}${bl?bl+' penerima belum ditentukan status pajaknya. ':''}Boleh disimpan dulu; di cetakan bagian itu berupa titik-titik dan bisa dilengkapi nanti lewat Riwayat &gt; Ubah.</small>`:'');
+  $('#hter').textContent=b?'Terbilang (bruto): '+tb(b):''}
+const hch=e=>{const el=e.target,f=el.dataset.f,tr=el.closest('tr');if(!f||!tr)return;const i=+tr.dataset.i,r=hrows[i];r[f]=el.value;
+  if(f=='jns'){const p=PJK.find(x=>x[0]==el.value);r.pct=p?p[2]:'';tr.querySelector('[data-f=pct]').value=r.pct}
+  if(f=='rid'){r.rid=+el.value;const g=RKA[r.rid];r.peran=lab(g);r.tarif=g.harga;tr.querySelector('[data-f=tarif]').value=r.tarif}
+  hCalc(i)};
+$('#htbl').addEventListener('input',hch);$('#htbl').addEventListener('change',hch);
+$('#htbl').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b){hrows.splice(+b.dataset.x,1);hDraw()}});
+$('#hadd').onclick=()=>{if(!hgrp)return toast('Pilih belanja honor dari RKA lebih dulu');hrows.push(hNew());hDraw()};
+$('#hbulkbtn').onclick=()=>{const b=$('#hbulkbox');b.style.display=b.style.display=='none'?'block':'none'};
+$('#hbulkadd').onclick=()=>{if(!hgrp)return toast('Pilih belanja honor dari RKA lebih dulu');
+  const L=$('#hbulk').value.split('\n').map(s=>s.trim()).filter(Boolean);if(!L.length)return toast('Tempel dulu daftar nama');
+  if(hrows.length==1&&hBlank(hrows[0]))hrows=[];L.forEach(l=>{const[n,p]=l.split(/\t|;/),o=hNew();o.nama=(n||'').trim();o.nip=(p||'').trim();hrows.push(o)});
+  $('#hbulk').value='';$('#hbulkbox').style.display='none';hDraw();toast(L.length+' nama ditambahkan, pilih jabatan dan status pajak bila sudah diketahui')};
+$('#hjenis').onchange=()=>{if(hgrp&&!hEdit)$('#huraian').value=hUr(hgrp,$('#hjenis').value)};
+function hReset(){hgrp=null;hrows=[];hEdit=null;['htgl','huraian','hbulk'].forEach(i=>$('#'+i).value='');$('#hbukti').value='-';$('#hjenis').value='narasumber';hInfo();hDraw()}
+$('#hreset').onclick=hReset;
+async function hSave(pr){
+  if(!hgrp)return toast('Pilih belanja honor dari RKA lebih dulu');
+  const R=hrows;
+  if(!R.length)return toast('Tambahkan minimal satu baris penerima');
+  for(const [i,r] of R.entries())if(!calc(r).b)return toast('Baris no. '+(i+1)+': volume atau tarif masih kosong');
+  const rows=R.map(r=>({rid:+r.rid,nama:r.nama.trim(),nip:r.nip.trim(),peran:r.peran,vol:num(r.vol),tarif:num(r.tarif),jns:r.jns||'',pct:tentu(r)?num(r.pct):''}));
+  let b=0,p=0,belum=0,kurang=0;rows.forEach(r=>{const c=calc(r);b+=c.b;p+=c.p;if(!c.t)belum++;if(!r.nama||!c.t)kurang++});
+  const over=hOver();if(over.length&&!confirm('Melebihi sisa pagu: '+over.map(([n,s])=>n+' (sisa Rp '+rp(s)+')').join('; ')+'. Tetap simpan?'))return;
+  const it={id:hEdit||'H'+Date.now().toString(36),tipe:'honor',hj:$('#hjenis').value,rid:rows[0].rid,mak:mak(hgrp[0]),akunKw:akunKw(hgrp[0]),
+    penerima:`Sesuai daftar nominatif terlampir (${rows.length} orang)`,nilai:b,pajak:p,belum,kurang,rows,tgl:$('#htgl').value,uraian:$('#huraian').value.trim(),
+    bukti:$('#hbukti').value.trim()||'-',by:cfg.op||'',ts:Date.now()};
+  try{await api('save',{item:it});await load();toast(kurang?`Tersimpan. ${kurang} baris belum lengkap (nama/status pajak); lengkapi nanti lewat Riwayat > Ubah`:'Daftar honor tersimpan');hReset();if(pr)cetak([it.id])}catch(e){toast(e.message)}}
+$('#hsv').onclick=()=>hSave(0);$('#hsvp').onclick=()=>hSave(1);
+function hLoad(x){hEdit=x.id;hgrp=RKA.filter(r=>mak(r)==x.mak);if(!hgrp.length)hgrp=[RKA[x.rid]];
+  $('#hjenis').value=x.hj||'narasumber';$('#htgl').value=x.tgl||'';$('#huraian').value=x.uraian;$('#hbukti').value=x.bukti;
+  hrows=x.rows.map(r=>({rid:x.rid,...r}));hInfo();hDraw();tab('honor')}
+function nom(x){const r=RKA[x.rid]||{},J=(HJ[x.hj]||HJ.narasumber)[0];let b=0,p=0,bl=0;
+  const T=x.rows.map((o,i)=>{const c=calc(o);b+=c.b;p+=c.p;if(!c.t)bl++;
+    const nm=o.nama?esc(o.nama)+(o.nip?'<br>'+esc(o.nip):''):DOT+'<br>NIP/NPWP: '+(o.nip?esc(o.nip):DOT);
+    return `<tr><td class="c">${i+1}</td><td>${nm}</td><td>${esc(o.peran)}<br>${num(o.vol)} × Rp ${rp(o.tarif)}</td><td class="n">${rp(c.b)}</td><td class="n">${c.t?rp(c.p)+'<br><small>('+num(o.pct)+'%)</small>':'………………<br><small>(…… %)</small>'}</td><td class="n">${c.t?rp(c.n):'………………'}</td><td style="width:34mm">${i+1}. ${i%2?'&emsp;&emsp;&emsp;':''}</td></tr>`}).join('');
+  return `<section class="pg"><h3>${esc(ST.nama)}</h3><h3 style="margin-bottom:8px">DAFTAR NOMINATIF PEMBAYARAN ${J}</h3>
+<table class="kv"><tr><td>Kegiatan</td><td>:</td><td>${esc(r.kegNama||'')}</td></tr><tr><td>Untuk pembayaran</td><td>:</td><td>${esc(x.uraian)}</td></tr><tr><td>Dasar</td><td>:</td><td>${esc(x.bukti)}</td></tr><tr><td>Kode (MAK)</td><td>:</td><td>${x.mak}</td></tr><tr><td>Tanggal</td><td>:</td><td>${tg(x.tgl)}</td></tr></table>
+<table class="nm"><tr><th>No</th><th>Nama / NIP</th><th>Jabatan / rincian</th><th>Bruto (Rp)</th><th>PPh Pasal 21 (Rp)</th><th>Diterima (Rp)</th><th>Tanda tangan</th></tr>${T}
+<tr><td colspan="3" class="c"><b>JUMLAH</b></td><td class="n"><b>${rp(b)}</b></td><td class="n"><b>${bl?'………………':rp(p)}</b></td><td class="n"><b>${bl?'………………':rp(b-p)}</b></td><td></td></tr></table>
+<p class="tb" style="margin-top:6px">Terbilang bruto: ${tb(b)}</p>
+<table class="sg" style="margin-top:14px"><tr><td>Lunas dibayar, ${tg(x.tgl)}<br>Bendahara Pengeluaran<div class="sp"></div>${ttd(ST.bend,ST.bendn)}</td><td></td>
+<td>Kab. Kepulauan Sangihe, ${tg(x.tgl)}<br>A.n Kuasa Pengguna Anggaran<br>Pejabat Pembuat Komitmen<div class="sp"></div>${ttd(ST.ppk,ST.ppkn)}</td></tr></table></section>`}
 /* ---------- pengaturan dan tab ---------- */
 const AF=['satker','tahun','nama','ppk','ppkn','bend','bendn','pj','pjn'];
 function fillSet(){AF.forEach(k=>$('#a_'+k).value=ST[k]);$('#c_api').value=cfg.api||'';$('#c_key').value=cfg.key||'';$('#c_op').value=cfg.op||''}
 $('#saveset').onclick=async()=>{AF.forEach(k=>ST[k]=$('#a_'+k).value.trim());try{await api('set',{set:ST});toast('Pengaturan tersimpan')}catch(e){toast(e.message)}};
 $('#savecfg').onclick=()=>{cfg={api:$('#c_api').value.trim(),key:$('#c_key').value,op:$('#c_op').value.trim()};localStorage.espj_cfg=JSON.stringify(cfg);load().then(()=>toast('Koneksi disimpan'))};
 function tab(t){$$('.tab').forEach(s=>s.classList.toggle('on',s.id=='t-'+t));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t))}
-$$('nav button').forEach(b=>b.onclick=()=>{tab(b.dataset.t);if(b.dataset.t=='riwayat')load()});
+$$('nav button').forEach(b=>b.onclick=()=>{tab(b.dataset.t);if(b.dataset.t=='riwayat')load();if(b.dataset.t=='honor')hList()});
 setInterval(()=>{if(cfg.api&&!document.hidden&&$('#t-riwayat').classList.contains('on'))load()},45000);
-drawCas();load();
+drawCas();load();hList();hDraw();
 </script>
 </body>
 </html>
