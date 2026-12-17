@@ -185,6 +185,7 @@ function drawCas(){
   const S=[['Program',sel.keg&&f.prog],['Kegiatan',sel.keg],['KRO',sel.kro&&f.kro.slice(5)],['RO',sel.ro&&f.ro.slice(-3)],['Komp',sel.komp],['Sub',sel.sub],['Akun',sel.akun]];
   $('#seg').innerHTML=S.map(([n,v])=>`<span class="${v?'f':''}"><i>${n}</i>${v||'···'}</span>`).join('');
   cur=sel.rid?RKA[+sel.rid]:null}
+const dr=r=>{const k=String(r.kompNama||'').replace(/\s+/g,' ').trim();return k&&r.subNama&&!/^TANPA/i.test(r.subNama)?' dalam rangka '+k:''};
 const jb=a=>{a=String(a||'');return a.startsWith('51')?'Belanja Pegawai':a.startsWith('53')?'Belanja Modal':'Belanja Barang'};
 function pick(keepForm){
   drawCas();const info=$('#info');if(!cur){info.style.display='none';return}
@@ -193,7 +194,7 @@ function pick(keepForm){
   if(keepForm)return;
   const clean=cur.uraian.replace(/\s*[\[(][^\])]*\b(x|KL|PKT|ORG|KWS|HR)\b[^\])]*[\])]/gi,'').replace(/\s+/g,' ').trim();
   const kg=/^TANPA/i.test(cur.subNama)||!cur.subNama?cur.kompNama:cur.subNama;
-  $('#uraian').value=`${jb(cur.akun)} ${clean} Kegiatan ${kg} di Kabupaten Kepulauan Sangihe`;
+  $('#uraian').value=`${jb(cur.akun)} ${clean} Kegiatan ${kg} di Kabupaten Kepulauan Sangihe${dr(cur)}`;
   $('#nilai').value=Math.max(sisa,0);tbShow()}
 const tbShow=()=>$('#tbl').textContent=$('#nilai').value?'Terbilang: '+tb(+$('#nilai').value):'';
 function setSel(r){sel={};LV.forEach(([k,,vf])=>sel[k]=vf(r));pick()}
@@ -327,7 +328,7 @@ const hBlank=r=>!r.nama.trim()&&!r.nip.trim()&&!r.jns;
 const hRole=r=>({rid:r.rid,peran:lab(r),tarif:r.harga});
 const hNew=()=>({nama:'',nip:'',gol:'',...hRole(hgrp[0]),vol:1,jns:'',pct:''});
 const hKeg=g=>/^TANPA/i.test(g[0].subNama)||!g[0].subNama?g[0].kompNama:g[0].subNama;
-const hUr=(g,j)=>`${jb(g[0].akun)} ${HJ[j][1]} ${hKeg(g)} di Kabupaten Kepulauan Sangihe`;
+const hUr=(g,j)=>`${jb(g[0].akun)} ${HJ[j][1]} ${hKeg(g)} di Kabupaten Kepulauan Sangihe${dr(g[0])}`;
 const hRinc=x=>x.tipe=='honor'?`<tr><td>Rincian</td><td>:</td><td>Jumlah bruto Rp ${rp(x.nilai)}`+(x.belum>0?`. PPh Pasal 21 dipotong sesuai status masing-masing penerima pada daftar nominatif terlampir.`:`, dipotong PPh Pasal 21 Rp ${rp(x.pajak)}, diterima bersih Rp ${rp(x.nilai-x.pajak)}.`)+` Penerima ${x.rows.length} orang, sesuai daftar nominatif terlampir.</td></tr>`:'';
 function hList(){const w=($('#hq').value||'').toLowerCase().split(/\s+/).filter(Boolean),M=new Map();
   RKA.forEach(r=>{const k=mak(r);if(!M.has(k))M.set(k,[]);M.get(k).push(r)});
