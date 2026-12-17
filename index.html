@@ -40,7 +40,7 @@ td.n,th.n{text-align:right;white-space:nowrap}code{font:600 12px 'JetBrains Mono
 .hi{min-width:90px;padding:6px 8px;font-size:13px}#htbl td{padding:5px 4px}#htot{margin-top:12px;font-size:14px}
 .nm{width:100%;border-collapse:collapse;margin-top:8px}.nm th,.nm td{border:1px solid #000;padding:4px 5px;font-size:11px;color:#000;vertical-align:top}.nm th{text-align:center}.nm tr{page-break-inside:avoid}.nm td.c{text-align:center}.nm td.n{text-align:right;white-space:nowrap}
 @page xpP{size:A4 portrait;margin:0}@page xpL{size:A4 landscape;margin:0}.xpP{page:xpP}.xpL{page:xpL}
-.xp{position:relative;overflow:hidden;box-sizing:border-box;background:#fff;color:#000;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}.xp:last-child{break-after:auto;page-break-after:auto}
+.xp{position:relative;box-sizing:border-box;background:#fff;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}.xp+.xp{break-before:page;page-break-before:always}
 @media print{@page{margin:0}html,body{margin:0;padding:0;background:#fff}body>*:not(#pa){display:none!important}#pa{display:block}}
 </style>
 </head>
@@ -161,9 +161,15 @@ async function api(a,d={}){
     localStorage.espj_db=JSON.stringify(db);return db}
   const r=await fetch(cfg.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:cfg.key,action:a,...d})});
   const j=await r.json();if(j.error)throw new Error(j.error);return j}
+let pend=0,Q=Promise.resolve();
+/* simpan/hapus dijalankan di latar belakang (berurutan); tampilan diperbarui langsung tanpa menunggu Drive */
+function bg(fn){pend++;Q=Q.then(fn).catch(e=>{toast('Gagal sinkron ke Drive: '+e.message);pend--;return load().then(()=>{pend++})}).then(()=>{pend--})}
+const upsert=it=>{const i=LIST.findIndex(x=>x.id==it.id);i<0?LIST.push(it):LIST[i]=it;LIST.sort((a,b)=>b.ts-a.ts);cache()};
+const cache=()=>{try{localStorage.espj_cache=JSON.stringify({spj:LIST,set:ST})}catch(e){}};
 async function load(){
-  try{const j=await api('list');LIST=(j.spj||[]).sort((a,b)=>b.ts-a.ts);if(j.set)ST={...DEF,...j.set};
-    $('#dot').className=cfg.api?'ok':'';$('#stat').textContent=cfg.api?'Tersambung ke Google Drive':'Mode lokal (belum tersambung)'}
+  if(pend)return;
+  try{const j=await api('list');if(pend)return;LIST=(j.spj||[]).sort((a,b)=>b.ts-a.ts);if(j.set)ST={...DEF,...j.set};
+    cache();$('#dot').className=cfg.api?'ok':'';$('#stat').textContent=cfg.api?'Tersambung ke Google Drive':'Mode lokal (belum tersambung)'}
   catch(e){$('#dot').className='';$('#stat').textContent='Gagal terhubung';toast(e.message)}
   fillSet();drawList();$('#pl').innerHTML=[...new Set(LIST.map(x=>x.penerima))].map(v=>`<option value="${esc(v)}">`).join('')}
 /* ---------- pilihan bertingkat dari RKA ---------- */
@@ -204,7 +210,7 @@ async function save(pr){
   if(!pen)return toast('Isi nama penerima');if(!nilai)return toast('Isi nilai pembayaran');
   const sisa=cur.jumlah-used(cur.rid,editId);if(nilai>sisa&&!confirm(`Nilai melebihi sisa pagu (Rp ${rp(sisa)}). Tetap simpan?`))return;
   const it={id:editId||'S'+Date.now().toString(36),rid:cur.rid,mak:mak(cur),akunKw:akunKw(cur),penerima:pen,nilai,tgl:$('#tgl').value,uraian:$('#uraian').value.trim(),bukti:$('#bukti').value.trim()||'-',by:cfg.op||'',ts:Date.now()};
-  try{await api('save',{item:it});await load();toast('SPJ tersimpan');editId=null;$('#reset').click();if(pr)unduh([it.id])}catch(e){toast(e.message)}}
+  upsert(it);drawList();toast('SPJ tersimpan');editId=null;$('#reset').click();bg(()=>api('save',{item:it}));if(pr)unduh([it.id])}
 $('#sv').onclick=()=>save(0);$('#svp').onclick=()=>save(1);
 /* ---------- riwayat ---------- */
 function drawList(){const q=($('#fq').value||'').toLowerCase(),L=LIST.filter(x=>(x.penerima+x.uraian+x.mak).toLowerCase().includes(q));
@@ -218,7 +224,7 @@ $('#lst').addEventListener('click',e=>{if(e.target.id=='all')$$('.ck').forEach(c
 const chosen=()=>$$('.ck:checked').map(c=>c.value);
 $('#pr').onclick=()=>chosen().length?unduh(chosen()):toast('Centang SPJ yang akan diunduh');
 $('#pr2').onclick=()=>chosen().length?cetak(chosen()):toast('Centang SPJ yang akan dicetak');
-$('#dl').onclick=async()=>{const ids=chosen();if(!ids.length)return toast('Centang SPJ yang akan dihapus');if(!confirm(`Hapus ${ids.length} SPJ? Tidak bisa dibatalkan.`))return;try{await api('del',{ids});await load();toast('Terhapus')}catch(e){toast(e.message)}};
+$('#dl').onclick=async()=>{const ids=chosen();if(!ids.length)return toast('Centang SPJ yang akan dihapus');if(!confirm(`Hapus ${ids.length} SPJ? Tidak bisa dibatalkan.`))return;LIST=LIST.filter(x=>!ids.includes(x.id));cache();drawList();toast('Terhapus');bg(()=>api('del',{ids}))};
 $('#rf').onclick=load;
 /* ---------- cetak ---------- */
 const tg=t=>{if(t){const[y,m,d]=t.split('-');return `${+d} ${BLN[m-1]} ${y}`}return '\u2003\u2003\u2003 '+BLN[new Date().getMonth()]+' '+ST.tahun};
@@ -299,11 +305,11 @@ function xHtml(ws,S){
       if(fm.acc)inner=`<div style="display:flex;justify-content:space-between;width:100%"><span>${fm.acc}</span><span>${tx}</span></div>`;
       else inner=al.wrapText?`<div style="white-space:pre-wrap;overflow-wrap:anywhere;width:100%;text-align:${hz}">${tx}</div>`:`<div style="white-space:pre;text-align:${hz}">${tx}</div>`;
       h+=`<div style="position:absolute;box-sizing:border-box;display:flex;align-items:${ai};justify-content:${jc};left:${px(mo?mo.c1:c).toFixed(2)}pt;top:${yy.toFixed(2)}pt;width:${W2.toFixed(2)}pt;height:${H2.toFixed(2)}pt;padding:0 ${(2*k).toFixed(2)}pt;line-height:1.15;${st}">${inner}</div>`}
-    return `<section class="xp ${land?'xpL':'xpP'}" style="width:${PW}pt;height:${PH-2}pt;padding:${m[2]*72}pt ${m[1]*72}pt ${m[3]*72}pt ${m[0]*72}pt"><div style="position:relative;width:${(W*k).toFixed(2)}pt;height:${H.toFixed(2)}pt">${h}</div></section>`}).join('')}
+    return `<section class="xp ${land?'xpL':'xpP'}" style="width:${PW}pt;padding:${m[2]*72}pt ${m[1]*72}pt 0 ${m[0]*72}pt"><div style="position:relative;width:${(W*k).toFixed(2)}pt;height:${H.toFixed(2)}pt">${h}</div></section>`}).join('')}
 function cetak(ids){
   if(!window.ExcelJS)return toast('Pustaka Excel belum termuat. Pastikan internet aktif lalu muat ulang halaman (Ctrl+F5).');
   const L=LIST.filter(x=>ids.includes(x.id));if(!L.length)return toast('Tidak ada SPJ yang dipilih');
-  try{const wb=xBuild(L);$('#pa').innerHTML=wb._pages.map(([w,S])=>xHtml(w,S)).join('');setTimeout(()=>print(),250)}
+  try{const wb=xBuild(L);$('#pa').innerHTML=wb._pages.map(([w,S])=>xHtml(w,S)).join('');setTimeout(()=>print(),60)}
   catch(e){toast('Gagal menyiapkan cetakan: '+e.message)}}
 /* ---------- honor / daftar nominatif ---------- */
 const PJK=[['asn12','ASN Gol. I/II (0%)',0],['asn3','ASN Gol. III (5%)',5],['asn4','ASN Gol. IV (15%)',15],
@@ -321,7 +327,7 @@ const hBlank=r=>!r.nama.trim()&&!r.nip.trim()&&!r.jns;
 const hRole=r=>({rid:r.rid,peran:lab(r),tarif:r.harga});
 const hNew=()=>({nama:'',nip:'',gol:'',...hRole(hgrp[0]),vol:1,jns:'',pct:''});
 const hKeg=g=>/^TANPA/i.test(g[0].subNama)||!g[0].subNama?g[0].kompNama:g[0].subNama;
-const hUr=(g,j)=>`Pembayaran ${jb(g[0].akun)} ${HJ[j][1]} ${hKeg(g)} di Kabupaten Kepulauan Sangihe`;
+const hUr=(g,j)=>`${jb(g[0].akun)} ${HJ[j][1]} ${hKeg(g)} di Kabupaten Kepulauan Sangihe`;
 const hRinc=x=>x.tipe=='honor'?`<tr><td>Rincian</td><td>:</td><td>Jumlah bruto Rp ${rp(x.nilai)}`+(x.belum>0?`. PPh Pasal 21 dipotong sesuai status masing-masing penerima pada daftar nominatif terlampir.`:`, dipotong PPh Pasal 21 Rp ${rp(x.pajak)}, diterima bersih Rp ${rp(x.nilai-x.pajak)}.`)+` Penerima ${x.rows.length} orang, sesuai daftar nominatif terlampir.</td></tr>`:'';
 function hList(){const w=($('#hq').value||'').toLowerCase().split(/\s+/).filter(Boolean),M=new Map();
   RKA.forEach(r=>{const k=mak(r);if(!M.has(k))M.set(k,[]);M.get(k).push(r)});
@@ -387,7 +393,7 @@ async function hSave(pr){
   const it={id:hEdit||'H'+Date.now().toString(36),tipe:'honor',hj:$('#hjenis').value,rid:rows[0].rid,mak:mak(hgrp[0]),akunKw:akunKw(hgrp[0]),
     penerima:`Sesuai daftar nominatif terlampir (${rows.length} orang)`,nilai:b,pajak:p,belum,kurang,rows,tgl:$('#htgl').value,uraian:$('#huraian').value.trim(),
     bukti:$('#hbukti').value.trim()||'-',by:cfg.op||'',ts:Date.now()};
-  try{await api('save',{item:it});await load();toast(kurang?`Tersimpan. ${kurang} baris belum lengkap (nama/status pajak); lengkapi nanti lewat Riwayat > Ubah`:'Daftar honor tersimpan');hReset();if(pr)unduh([it.id])}catch(e){toast(e.message)}}
+  upsert(it);drawList();toast(kurang?`Tersimpan. ${kurang} baris belum lengkap (nama/status pajak); lengkapi nanti lewat Riwayat > Ubah`:'Daftar honor tersimpan');hReset();bg(()=>api('save',{item:it}));if(pr)unduh([it.id])}
 $('#hsv').onclick=()=>hSave(0);$('#hsvp').onclick=()=>hSave(1);
 function hLoad(x){hEdit=x.id;hgrp=RKA.filter(r=>mak(r)==x.mak);if(!hgrp.length)hgrp=[RKA[x.rid]];
   $('#hjenis').value=x.hj||'narasumber';$('#htgl').value=x.tgl||'';$('#huraian').value=x.uraian;$('#hbukti').value=x.bukti;
@@ -547,6 +553,7 @@ $('#savecfg').onclick=()=>{cfg={api:$('#c_api').value.trim(),key:$('#c_key').val
 function tab(t){$$('.tab').forEach(s=>s.classList.toggle('on',s.id=='t-'+t));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t))}
 $$('nav button').forEach(b=>b.onclick=()=>{tab(b.dataset.t);if(b.dataset.t=='riwayat')load();if(b.dataset.t=='honor')hList()});
 setInterval(()=>{if(cfg.api&&!document.hidden&&$('#t-riwayat').classList.contains('on'))load()},45000);
+try{const c=JSON.parse(localStorage.espj_cache||'null');if(c&&cfg.api){LIST=c.spj||[];if(c.set)ST={...DEF,...c.set};fillSet();drawList()}}catch(e){}
 drawCas();load();hList();hDraw();
 </script>
 </body>
