@@ -122,6 +122,9 @@ td.n,th.n{text-align:right;white-space:nowrap}code{font:600 12px 'JetBrains Mono
     <div class="two"><div><label for="a_ppk">PPK / a.n. KPA</label><input id="a_ppk"></div><div><label for="a_ppkn">NIP PPK</label><input id="a_ppkn"></div>
     <div><label for="a_bend">Bendahara Pengeluaran</label><input id="a_bend"></div><div><label for="a_bendn">NIP Bendahara</label><input id="a_bendn"></div>
     <div><label for="a_pj">Pejabat yang bertanggung jawab</label><input id="a_pj"></div><div><label for="a_pjn">NIP</label><input id="a_pjn"></div></div>
+    <h2 style="margin-top:18px">Pembagian akun: SPJ biasa atau Honor (Nominatif)</h2>
+    <p style="color:var(--mute);font-size:13px;margin:4px 0 8px">Centang akun yang dibuat lewat tab <b>Honor (Nominatif)</b>. Akun yang tidak dicentang dibuat lewat <b>Buat SPJ</b>. Akun yang dicentang tidak muncul di Buat SPJ, dan sebaliknya.</p>
+    <div id="hakbox" style="display:grid;gap:6px"></div>
     <div class="row"><button class="btn" id="saveset">Simpan untuk semua pengguna</button></div></div>
   <div class="card"><h2>Koneksi database (Google Drive)</h2>
     <label for="c_api">URL Apps Script (…/exec)</label><input id="c_api" placeholder="https://script.google.com/macros/s/…/exec">
@@ -187,7 +190,7 @@ function drawCas(){
   $('#seg').innerHTML=S.map(([n,v])=>`<span class="${v?'f':''}"><i>${n}</i>${v||'···'}</span>`).join('');
   cur=sel.rid?RKA[+sel.rid]:null}
 /* akun honor dibuat lewat tab Honor; disembunyikan dari SPJ biasa (kecuali SPJ lama yang sedang diubah) */
-const nonHonor=r=>!HAK.includes(r.akun)||(editId!=null&&LIST.some(x=>x.id==editId&&x.rid==r.rid));
+const nonHonor=r=>!hak().includes(r.akun)||(editId!=null&&LIST.some(x=>x.id==editId&&x.rid==r.rid));
 const dr=r=>{const k=String(r.kompNama||'').replace(/\s+/g,' ').trim();return k&&r.subNama&&!/^TANPA/i.test(r.subNama)?' dalam rangka '+k:''};
 const jb=a=>{a=String(a||'');return a.startsWith('51')?'Belanja Pegawai':a.startsWith('53')?'Belanja Modal':'Belanja Barang'};
 function pick(keepForm){
@@ -319,7 +322,9 @@ function cetak(ids){
 const PJK=[['asn12','ASN Gol. I/II (0%)',0],['asn3','ASN Gol. III (5%)',5],['asn4','ASN Gol. IV (15%)',15],
 ['np','Non-ASN, ber-NPWP (2,5%)',2.5],['npx','Non-ASN, tanpa NPWP (3%)',3],['nol','Tanpa potongan (0%)',0]];
 const JMAP={pk:['np',2.5],pkx:['npx',3]};
-const HAK=['521213','521115','522151'];
+const HAK_DEF=['521213','521115','522151'];
+/* akun yang masuk Honor (Nominatif); sisanya otomatis masuk SPJ biasa. Dapat diubah di tab Pengaturan */
+const hak=()=>Array.isArray(ST.hak)?ST.hak:HAK_DEF;
 const HJ={narasumber:['HONORARIUM NARASUMBER / JASA PROFESI','Honorarium Narasumber pada Kegiatan'],output:['HONOR OUTPUT KEGIATAN','Honor Output Kegiatan'],operasional:['HONOR OPERASIONAL SATUAN KERJA','Honor Operasional Satuan Kerja']};
 let hG=[],hgrp=null,hrows=[],hEdit=null;
 const num=v=>+v||0;
@@ -336,7 +341,7 @@ const hRinc=x=>x.tipe=='honor'?`<tr><td>Rincian</td><td>:</td><td>Jumlah bruto R
 function hList(){const w=($('#hq').value||'').toLowerCase().split(/\s+/).filter(Boolean),M=new Map();
   RKA.forEach(r=>{const k=mak(r);if(!M.has(k))M.set(k,[]);M.get(k).push(r)});
   const t=g=>(g.map(r=>r.uraian).join(' ')+' '+g[0].subNama+' '+g[0].kompNama+' '+g[0].akunNama+' '+g[0].roNama).toLowerCase();
-  hG=[...M.values()].filter(g=>w.length?w.every(x=>t(g).includes(x)):HAK.includes(g[0].akun)).slice(0,40);
+  hG=[...M.values()].filter(g=>hak().includes(g[0].akun)&&(!w.length||w.every(x=>t(g).includes(x)))).slice(0,40);
   $('#hres').innerHTML=hG.map((g,i)=>`<button data-g="${i}"><b>${esc(hKeg(g))}</b> — ${esc(g[0].akunNama)}<br><code>${mak(g[0])}</code><br><span style="color:var(--mute)">${g.map(r=>esc(lab(r))+' Rp '+rp(r.jumlah)).join(' · ')}</span></button>`).join('')||'<div class="empty">Tidak ada yang cocok</div>'}
 $('#hq').addEventListener('input',hList);
 $('#hres').addEventListener('click',e=>{const b=e.target.closest('button');if(b){hEdit=null;hPick(hG[+b.dataset.g]);toast('Belanja dipilih, lanjut isi daftar penerima')}});
@@ -551,8 +556,11 @@ async function unduh(ids){const L=LIST.filter(x=>ids.includes(x.id));if(!L.lengt
     setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('File Excel diunduh: '+nm)}catch(e){toast('Gagal membuat Excel: '+e.message)}}
 /* ---------- pengaturan dan tab ---------- */
 const AF=['satker','tahun','nama','ppk','ppkn','bend','bendn','pj','pjn'];
-function fillSet(){AF.forEach(k=>$('#a_'+k).value=ST[k]);$('#c_api').value=cfg.api||'';$('#c_key').value=cfg.key||'';$('#c_op').value=cfg.op||''}
-$('#saveset').onclick=async()=>{AF.forEach(k=>ST[k]=$('#a_'+k).value.trim());try{await api('set',{set:ST});toast('Pengaturan tersimpan')}catch(e){toast(e.message)}};
+function drawHak(){const m=new Map();RKA.forEach(r=>{if(!m.has(r.akun))m.set(r.akun,r.akunNama)});
+  hak().forEach(a=>{if(!m.has(a))m.set(a,'(tidak ada di RKA)')});
+  $('#hakbox').innerHTML=[...m].sort().map(([a,n])=>`<label style="display:flex;gap:8px;align-items:center;margin:0;font-weight:400"><input type="checkbox" class="hakc" value="${esc(a)}" style="width:auto;margin:0"${hak().includes(a)?' checked':''}><span><b>${esc(a)}</b> – ${esc(n)}</span></label>`).join('')}
+function fillSet(){drawHak();AF.forEach(k=>$('#a_'+k).value=ST[k]);$('#c_api').value=cfg.api||'';$('#c_key').value=cfg.key||'';$('#c_op').value=cfg.op||''}
+$('#saveset').onclick=()=>{AF.forEach(k=>ST[k]=$('#a_'+k).value.trim());ST.hak=[...$$('.hakc')].filter(c=>c.checked).map(c=>c.value);cache();drawCas();hList();toast('Pengaturan tersimpan');bg(()=>api('set',{set:ST}))};
 $('#savecfg').onclick=()=>{cfg={api:$('#c_api').value.trim(),key:$('#c_key').value,op:$('#c_op').value.trim()};localStorage.espj_cfg=JSON.stringify(cfg);load().then(()=>toast('Koneksi disimpan'))};
 function tab(t){$$('.tab').forEach(s=>s.classList.toggle('on',s.id=='t-'+t));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t))}
 $$('nav button').forEach(b=>b.onclick=()=>{tab(b.dataset.t);if(b.dataset.t=='riwayat')load();if(b.dataset.t=='honor')hList()});
