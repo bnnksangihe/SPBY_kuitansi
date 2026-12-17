@@ -53,6 +53,7 @@ td.n,th.n{text-align:right;white-space:nowrap}code{font:600 12px 'JetBrains Mono
 <main>
 <section id="t-buat" class="tab on">
   <div class="mak"><p>Kode anggaran terbentuk otomatis dari pilihan Anda, tidak perlu diketik</p><div class="seg" id="seg"></div></div>
+  <div class="info" style="margin-bottom:12px">Belanja honor (honor output, honor operasional, narasumber) tidak tersedia di sini. Buat lewat tab <b>Honor (Nominatif)</b> agar beberapa penerima bisa digabung dalam satu SPBY.</div>
   <div class="grid">
     <div class="card">
       <h2>1. Pilih dari RKA</h2>
@@ -175,16 +176,18 @@ async function load(){
 /* ---------- pilihan bertingkat dari RKA ---------- */
 function drawCas(){
   if(!$('#cas').children.length)$('#cas').innerHTML=LV.map(l=>`<label for="s_${l[0]}">${l[1]}</label><select id="s_${l[0]}"></select>`).join('');
-  let rows=RKA;
+  const RK=RKA.filter(nonHonor);let rows=RK;
   LV.forEach(([k,lab,vf,lf])=>{const m=new Map();rows.forEach(r=>{const v=vf(r);if(!m.has(v))m.set(v,lf(r))});
     if(m.size==1&&k!='rid'&&!sel[k])sel[k]=[...m.keys()][0];if(!m.has(sel[k]))sel[k]='';
     const el=$('#s_'+k);el.disabled=!m.size;
     el.innerHTML=`<option value="">${m.size?'Pilih '+lab.toLowerCase():'—'}</option>`+[...m].map(([v,l])=>`<option value="${esc(v)}"${v==sel[k]?' selected':''}>${esc(l)}</option>`).join('');
     rows=sel[k]?rows.filter(r=>vf(r)==sel[k]):[]});
-  const part=RKA.filter(r=>LV.every(([k,,vf])=>!sel[k]||vf(r)==sel[k])),f=part[0];
+  const part=RK.filter(r=>LV.every(([k,,vf])=>!sel[k]||vf(r)==sel[k])),f=part[0];
   const S=[['Program',sel.keg&&f.prog],['Kegiatan',sel.keg],['KRO',sel.kro&&f.kro.slice(5)],['RO',sel.ro&&f.ro.slice(-3)],['Komp',sel.komp],['Sub',sel.sub],['Akun',sel.akun]];
   $('#seg').innerHTML=S.map(([n,v])=>`<span class="${v?'f':''}"><i>${n}</i>${v||'···'}</span>`).join('');
   cur=sel.rid?RKA[+sel.rid]:null}
+/* akun honor dibuat lewat tab Honor; disembunyikan dari SPJ biasa (kecuali SPJ lama yang sedang diubah) */
+const nonHonor=r=>!HAK.includes(r.akun)||(editId!=null&&LIST.some(x=>x.id==editId&&x.rid==r.rid));
 const dr=r=>{const k=String(r.kompNama||'').replace(/\s+/g,' ').trim();return k&&r.subNama&&!/^TANPA/i.test(r.subNama)?' dalam rangka '+k:''};
 const jb=a=>{a=String(a||'');return a.startsWith('51')?'Belanja Pegawai':a.startsWith('53')?'Belanja Modal':'Belanja Barang'};
 function pick(keepForm){
@@ -200,7 +203,7 @@ const tbShow=()=>$('#tbl').textContent=$('#nilai').value?'Terbilang: '+tb(+$('#n
 function setSel(r){sel={};LV.forEach(([k,,vf])=>sel[k]=vf(r));pick()}
 $('#cas').addEventListener('change',e=>{const k=e.target.id.slice(2),i=LV.findIndex(l=>l[0]==k);sel[k]=e.target.value;LV.slice(i+1).forEach(l=>sel[l[0]]='');pick()});
 $('#q').addEventListener('input',e=>{const w=e.target.value.toLowerCase().split(/\s+/).filter(Boolean);
-  $('#res').innerHTML=w.length?RKA.filter(r=>{const t=(r.uraian+' '+r.subNama+' '+r.akunNama+' '+r.roNama).toLowerCase();return w.every(x=>t.includes(x))}).slice(0,8)
+  $('#res').innerHTML=w.length?RKA.filter(nonHonor).filter(r=>{const t=(r.uraian+' '+r.subNama+' '+r.akunNama+' '+r.roNama).toLowerCase();return w.every(x=>t.includes(x))}).slice(0,8)
   .map(r=>`<button data-r="${r.rid}"><b>${esc(r.uraian)}</b> — Rp ${rp(r.jumlah)}<br><code>${mak(r)}</code> ${esc(r.subNama)}</button>`).join('')||'<div class="empty">Tidak ada yang cocok</div>':''});
 $('#res').addEventListener('click',e=>{const b=e.target.closest('button');if(b){editId=null;setSel(RKA[+b.dataset.r]);$('#res').innerHTML='';$('#q').value=''}});
 $('#reset').onclick=()=>{sel={};editId=null;['penerima','uraian','nilai','tgl'].forEach(i=>$('#'+i).value='');$('#bukti').value='-';tbShow();pick(true)};
